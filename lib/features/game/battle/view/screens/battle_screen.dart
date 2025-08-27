@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:monster_combat/features/battle/view/widgets/character_info_card.dart';
 import '../../../character/viewmodel/providers/character_repository_provider.dart';
 import '../../../character/viewmodel/providers/selected_character_provider.dart';
 import '../../../levelup/view/screens/level_up_screen.dart';
 import '../../models/models.dart';
 import '../../viewmodel/providers/battle_state_provider.dart';
 import '../../viewmodel/providers/monster_provider.dart';
+import '../widgets/character_info_card.dart';
 import '../widgets/monster_info_card.dart';
 
 class BattleScreen extends ConsumerWidget {

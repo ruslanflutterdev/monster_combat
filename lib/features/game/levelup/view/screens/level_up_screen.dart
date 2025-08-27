@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:monster_combat/features/battle/view/screens/battle_screen.dart';
+
+import '../../../battle/view/screens/battle_screen.dart';
 import '../../../character/models/repositories/character_repository.dart';
 import '../../../character/viewmodel/providers/character_repository_provider.dart';
 import '../../../character/viewmodel/providers/selected_character_provider.dart';
