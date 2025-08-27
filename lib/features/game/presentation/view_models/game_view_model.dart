@@ -38,11 +38,19 @@ class GameViewModel extends StateNotifier<GameState> {
   final GameRepository _repository;
 
   GameViewModel(this._repository, Character initialHero)
-      : super(GameState(hero: initialHero));
+    : super(GameState(hero: initialHero)) {
+    loadCharacter();
+  }
 
   Future<void> loadCharacter() async {
     final hero = await _repository.getCharacter();
-    state = state.copyWith(hero: hero);
+    if (hero != null) {
+      state = state.copyWith(hero: hero);
+    }
+  }
+
+  String getHeroTypeDisplayName() {
+    return _repository.getTypeDisplayName(state.hero.type);
   }
 
   Future<void> startBattle() async {
@@ -55,7 +63,8 @@ class GameViewModel extends StateNotifier<GameState> {
   }
 
   Future<void> attack() async {
-    if (state.monster == null || state.battleResult != BattleResult.inProgress) {
+    if (state.monster == null ||
+        state.battleResult != BattleResult.inProgress) {
       return;
     }
 
@@ -86,10 +95,7 @@ class GameViewModel extends StateNotifier<GameState> {
     newBattleLog.add('Монстр наносит $monsterDamage урона!');
 
     if (newHeroHp <= 0) {
-      hero = hero.copyWith(
-        hp: 0,
-        ex: hero.ex + 1,
-      );
+      hero = hero.copyWith(hp: 0, ex: hero.ex + 1);
       await _repository.updateCharacter(hero);
       state = state.copyWith(
         hero: hero,
@@ -122,7 +128,6 @@ class GameViewModel extends StateNotifier<GameState> {
     await _repository.updateCharacter(hero);
     state = state.copyWith(hero: hero);
   }
-// метод для увеличения урона
 
   Future<void> levelUpHP() async {
     if (state.hero.ex < 4) return;
@@ -136,16 +141,16 @@ class GameViewModel extends StateNotifier<GameState> {
 
     await _repository.updateCharacter(hero);
     state = state.copyWith(hero: hero);
-  } // метод для увеличение ХП
+  }
+
   void resetBattle() {
     state = state.copyWith(
-
       monster: null,
       battleResult: BattleResult.inProgress,
       battleLog: [],
     );
-  }// данный метод нужен чтобы дальше продолжить бой после того как монстр побежден. Чтобы новый монтср создался и ХП не восстановилось.
-  // нужен для кнопки типа "Следующий монстр или продолжить бой"
+  }
+
   Future<void> finishBattle() async {
     final hero = state.hero.copyWith(hp: state.hero.maxHp);
     await _repository.updateCharacter(hero);
@@ -155,7 +160,7 @@ class GameViewModel extends StateNotifier<GameState> {
       battleResult: BattleResult.inProgress,
       battleLog: ['Бой завершён. Здоровье восстановлено!'],
     );
-  } // метод для того чтобы удалить монстра и восстановить здоровье, нужен если мы заканчиваем бой
+  }
 
   Future<void> deleteHero() async {
     final hero = Character(
@@ -168,25 +173,24 @@ class GameViewModel extends StateNotifier<GameState> {
       level: 1,
       ex: 0,
     );
-    await _repository.updateCharacter(hero); // если нужно удалить/сбросить в БД
-    state = GameState(hero: hero); // сброс состояния героя
+    await _repository.updateCharacter(hero);
+    state = GameState(hero: hero);
   }
 }
 
-final gameViewModelProvider = StateNotifierProvider<GameViewModel, GameState>(
-      (ref) {
-    final repository = ref.watch(gameRepositoryProvider);
-    final initialHero = Character(
-      id: 1,
-      name: 'Герой',
-      type: 'warrior',
-      hp: 100,
-      maxHp: 100,
-      damage: 10,
-      level: 1,
-      ex: 0,
-
-    );
-    return GameViewModel(repository, initialHero);
-  },
-);// если герой не выбран чтобы был базовые парамертры
+final gameViewModelProvider = StateNotifierProvider<GameViewModel, GameState>((
+  ref,
+) {
+  final repository = ref.watch(gameRepositoryProvider);
+  final initialHero = Character(
+    id: 1,
+    name: 'Герой',
+    type: 'warrior',
+    hp: 100,
+    maxHp: 100,
+    damage: 10,
+    level: 1,
+    ex: 0,
+  );
+  return GameViewModel(repository, initialHero);
+});

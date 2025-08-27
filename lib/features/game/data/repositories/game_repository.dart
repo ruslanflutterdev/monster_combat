@@ -15,9 +15,9 @@ class GameRepository {
   Monster generateMonster() {
     final random = Random();
     return Monster(
-      name: 'Монстр #${random.nextInt(1000)}',// Имени монстра нет будет случайное число до 1000
-      hp: 20 + random.nextInt(21), // ХП тоже от 20 до 40 рандомно
-      damage: 3 + random.nextInt(6), // урон от 3 до 9
+      name: 'Монстр #${random.nextInt(1000)}',
+      hp: 20 + random.nextInt(21),
+      damage: 3 + random.nextInt(6),
     );
   }
 
@@ -32,7 +32,7 @@ class GameRepository {
       default:
         return type;
     }
-  }// Класс героев
+  }
 
   List<String> getAvailableTypes() {
     return ['archer', 'warrior', 'tank'];
@@ -40,5 +40,4 @@ class GameRepository {
   Future<void> deleteAllCharacters() async {
     await _database.delete(_database.characters).go();
   }
-// удаление героя
 }
