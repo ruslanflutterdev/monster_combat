@@ -1,16 +1,41 @@
-# monster_combat
+# ⚔️ Monster Combat
 
-A new Flutter project.
+**Monster Combat** — это мобильная RPG-игра на Flutter, где игроки выбирают героя, сражаются с монстрами и прокачивают свои навыки. Проект демонстрирует реализацию игровой логики в рамках чистой архитектуры с использованием локальной базы данных.
 
-## Getting Started
+## ✨ Основные возможности
 
-This project is a starting point for a Flutter application.
+* **🦸 Выбор героя**: Экран выбора персонажа с уникальными характеристиками (`CharacterSelectionScreen`).
+* **👹 Боевая система**: Пошаговые сражения с монстрами. Реализована логика атаки, получения урона и использования способностей (`BattleScreen`).
+* **🆙 Система прокачки**: Возможность повышения уровня (Level Up) и улучшения характеристик персонажа после побед.
+* **💾 Сохранение прогресса**: Все данные о героях, монстрах и прогрессе надежно хранятся в локальной базе данных **SQLite** (через Drift).
+* **🖥️ Интерактивный UI**: Карточки с информацией о персонажах и монстрах, отображение здоровья и статистики.
 
-A few resources to get you started if this is your first Flutter project:
+## 🛠 Технологический стек
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+* **Фреймворк**: [Flutter](https://flutter.dev/) (Dart)
+* **База данных**: [Drift](https://drift.simonbinder.eu/) — мощная и типобезопасная ORM для SQLite.
+* **Архитектура**: Clean Architecture / Feature-first approach.
+    * **Domain**: Модели (`Character`, `Monster`).
+    * **Data**: Репозитории (`GameRepository`) и База данных.
+    * **Presentation**: Экраны (`Screens`), Виджеты (`Widgets`) и ViewModel (`GameViewModel`).
+* **Управление состоянием**: MVVM (Model-View-ViewModel).
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## 📂 Структура проекта
+
+Проект имеет отличную модульную структуру:
+
+```text
+lib/
+├── core/
+│   └── database/         # Конфигурация базы данных Drift (AppDatabase)
+├── features/
+│   └── game/             # Основной игровой модуль
+│       ├── data/         # Работа с данными
+│       │   └── repositories/ # GameRepository
+│       ├── domain/       # Бизнес-логика и сущности
+│       │   └── models/   # Character, Monster
+│       └── presentation/ # UI слой
+│           ├── screens/  # MainMenu, CharacterSelection, Battle, LevelUp
+│           ├── view_models/ # Логика экрана (GameViewModel)
+│           └── widgets/  # InfoCards (карточки персонажей)
+└── main.dart             # Точка входа
